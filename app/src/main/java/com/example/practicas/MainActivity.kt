@@ -46,7 +46,7 @@ class MainActivity : ComponentActivity() {
                     color = MaterialTheme.colorScheme.background
                 )
                 {
-                    Nombre();
+                    Calculadora();
                 }
             }
         }
@@ -54,12 +54,9 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Nombre(){
-    var Resultado by remember { mutableStateOf("") }
-    val context = LocalContext.current //para usar el textfield y boton
-    var valorA by remember { mutableStateOf("") }
-    var valorB by remember { mutableStateOf("") }
-
+fun Calculadora(){
+    //var valorA by remember { mutableStateOf("") }
+    //var valorB by remember { mutableStateOf("") }
 
     //para la pantalla
     var entrada by rememberSaveable { mutableStateOf("") }//el num que se ingresara
@@ -88,8 +85,7 @@ fun Nombre(){
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.End,
                     fontSize = 30.sp,
-                    maxLines = 2,
-                   // overflow = TextOverflow.Ellipsis
+                    maxLines = 2
                 )
 
                 // resultado grande abajo
@@ -99,8 +95,7 @@ fun Nombre(){
                     textAlign = TextAlign.End,
                     fontSize = 45.sp,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                   // overflow = TextOverflow.Ellipsis
+                    maxLines = 1
                 )
             }
         }
@@ -135,10 +130,7 @@ fun Nombre(){
                 Spacer(modifier = Modifier.padding(65.dp, 0.dp, 0.dp, 0.dp))
                 Button(
                     onClick = {
-                        if (entrada.isNotEmpty()) {
                             entrada = entrada.dropLast(1) //va elimimando el ultimo
-                        }
-
                     },
                     colors = ButtonDefaults.buttonColors(Color.Blue),
                     elevation = ButtonDefaults.buttonElevation(
@@ -180,7 +172,6 @@ fun Nombre(){
 
             //row de 1,2 y 3
             Row(modifier = Modifier.padding(50.dp, 0.dp, 0.dp, 0.dp))
-            //REFERENCIA DE SUMA, DESPUES CAMBIAR AL BOTON DE SUMA
             {
                 Button(
                     onClick = {
