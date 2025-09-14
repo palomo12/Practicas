@@ -142,9 +142,32 @@ fun Nombre(){
                     Text("Borrar")
                 }
 
+                //boton para borrar ultimo
+                Spacer(modifier = Modifier.padding(65.dp, 0.dp, 0.dp, 0.dp))
+                Button(
+                    onClick = {
+                        if (entrada.isNotEmpty()) {
+                            entrada = entrada.dropLast(1) //va elimimando el ultimo
+                        }
+
+                    },
+                    colors = ButtonDefaults.buttonColors(Color.Blue),
+                    elevation = ButtonDefaults.buttonElevation(
+                        defaultElevation = 10.dp,
+                        pressedElevation = 25.dp,
+                        disabledElevation = 0.dp,
+
+                        )
+                ) {
+                    Text(
+                        "⌫",
+                        color = Color.White
+                    )
+                }
 
 
-                Spacer(modifier = Modifier.padding(170.dp, 0.dp, 0.dp, 0.dp))
+
+                Spacer(modifier = Modifier.padding(40.dp, 0.dp, 0.dp, 0.dp))
                 Button(
                     onClick = {entrada += "/"},
                     colors = ButtonDefaults.buttonColors(Color.LightGray),
@@ -376,10 +399,53 @@ fun Nombre(){
                     Text("0")
                 }
 
+                //BOTON DE IGUAL
+                //realiza los calculos
                 Spacer(modifier = Modifier.padding(120.dp, 0.dp, 0.dp, 0.dp))
                 Button(
                     onClick = {
-                        //boton con if para reconocer el signo
+                        try {
+                            when {
+                                entrada.contains("+") -> {
+                                    val partes = entrada.split("+")
+                                    if (partes.size == 2) {
+                                        val a = partes[0].toDouble()
+                                        val b = partes[1].toDouble()
+                                        resul = (a + b).toString()
+                                    }
+                                }
+                                entrada.contains("-") -> {
+                                    val partes = entrada.split("-")
+                                    if (partes.size == 2) {
+                                        val a = partes[0].toDouble()
+                                        val b = partes[1].toDouble()
+                                        resul = (a - b).toString()
+                                    }
+                                }
+                                entrada.contains("X") -> {
+                                    val partes = entrada.split("X")
+                                    if (partes.size == 2) {
+                                        val a = partes[0].toDouble()
+                                        val b = partes[1].toDouble()
+                                        resul = (a * b).toString()
+                                    }
+                                }
+                                entrada.contains("/") -> {
+                                    val partes = entrada.split("/")
+                                    if (partes.size == 2) {
+                                        val a = partes[0].toDouble()
+                                        val b = partes[1].toDouble()
+                                        resul = if (b != 0.0) {
+                                            (a / b).toString()
+                                        } else {
+                                            "Error"//cuando es /0
+                                        }
+                                    }
+                                }
+                            }
+                        } catch (e: Exception) {
+                            resul = "Error"
+                        }
 
                     },
                     colors = ButtonDefaults.buttonColors(Color.Blue),
